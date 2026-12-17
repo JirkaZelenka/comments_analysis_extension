@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Lidé diskuze",
+  "version": "1.1.0",
+  "description": "Souhrn diskuze na Lidé.cz a export všech komentářů do Excelu.",
+  "action": {
+    "default_title": "Lidé diskuze",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.lide.cz/*", "https://lide.cz/*"],
+      "js": ["popup.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.lide.cz/*", "https://lide.cz/*"],
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.css"],
+      "matches": ["https://www.lide.cz/*", "https://lide.cz/*"]
+    }
+  ]
+}
